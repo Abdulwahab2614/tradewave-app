@@ -20,7 +20,15 @@ if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
 const authSecret = process.env.AUTH_SECRET || "tradewave-dev-secret";
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    "https://tradewave-app-weld.vercel.app",
+    "https://tradewave-app-qnm8.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:3001"
+  ],
+  credentials: true
+}));
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, "public", "frontend")));
 app.use("/dashboard", express.static(path.join(__dirname, "public", "dashboard")));

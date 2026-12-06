@@ -28,8 +28,7 @@ export function getAuthToken() {
 const isLocalDev =
   window.location.hostname === "localhost" && window.location.port === "3000";
 const DASHBOARD_URL =
-  process.env.REACT_APP_DASHBOARD_URL ||
-  (isLocalDev ? "http://localhost:3001/dashboard/" : "/dashboard/");
+ process.env.REACT_APP_DASHBOARD_URL || (isLocalDev ? "http://localhost:3001/dashboard/" : "/dashboard/")
 
 // Sends the logged-in user to the dashboard. The auth data is handed over in the
 // URL hash (never sent to a server); the dashboard stores it and clears the hash.
