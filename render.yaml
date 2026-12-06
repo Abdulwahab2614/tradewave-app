@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tradewave
+    runtime: node
+    buildCommand: >-
+      npm --prefix frontend install && npm --prefix frontend run build &&
+      npm --prefix dashboard install && npm --prefix dashboard run build &&
+      npm --prefix backend install &&
+      rm -rf backend/public/frontend backend/public/dashboard &&
+      mkdir -p backend/public/frontend backend/public/dashboard &&
+      cp -r frontend/build/. backend/public/frontend &&
+      cp -r dashboard/build/. backend/public/dashboard
+    startCommand: cd backend && node index.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: CI            # stops Create React App treating lint warnings as build errors
+        value: "false"
+      - key: MONGO_URL     # set this in the Render dashboard - never put it in this file
+        sync: false
+      - key: AUTH_SECRET   # Render generates a random value
+        generateValue: true
